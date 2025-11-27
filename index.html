@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>학교 공간 예약 키오스크</title>
+    <!-- CSS 파일 연결 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header id="main-header" class="hidden">
+        <div class="flex items-center gap-4">
+            <button id="btn-back" class="btn-icon hidden">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+            </button>
+            <h2 id="header-title" class="header-title">서비스 이용 선택</h2>
+        </div>
+        <button id="btn-home" class="btn-home">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            처음으로
+        </button>
+    </header>
+
+    <main>
+        <!-- Step 0: 대기 화면 -->
+        <div id="step-0">
+            <div class="attract-icon animate-bounce">
+                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 1rem;">학교 공간 예약 시스템</h1>
+            <p style="font-size: 1.5rem; opacity: 0.9; margin-bottom: 3rem;">화면을 터치하여 예약을 시작하세요</p>
+            <div style="opacity: 0.7;">운영시간: 09:00 ~ 21:00</div>
+        </div>
+
+        <!-- Step 1: 카테고리 선택 -->
+        <div id="step-1" class="hidden animate-fade h-full flex flex-col justify-center">
+            <div id="category-list" class="grid-2" style="max-width: 900px; margin: 0 auto; width: 100%;">
+                <!-- JS로 생성됨 -->
+            </div>
+        </div>
+
+        <!-- Step 2: 룸 선택 -->
+        <div id="step-2" class="hidden animate-fade">
+            <div id="room-list" class="grid-2" style="max-width: 1024px; margin: 0 auto;">
+                <!-- JS로 생성됨 -->
+            </div>
+        </div>
+
+        <!-- Step 3: 시간 선택 -->
+        <div id="step-3" class="hidden animate-fade h-full">
+            <div class="flex flex-col h-full" style="max-width: 1024px; margin: 0 auto;">
+                <div style="background: white; padding: 24px; border-radius: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; box-shadow: var(--shadow);">
+                    <div>
+                        <span style="color: var(--gray-400); font-size: 0.9rem;">선택된 공간</span>
+                        <div id="selected-room-name" style="font-size: 1.25rem; font-weight: 700; color: var(--primary);"></div>
+                    </div>
+                    <div style="text-align: right;">
+                        <span style="color: var(--gray-400); font-size: 0.9rem;">날짜</span>
+                        <div style="font-size: 1.25rem; font-weight: 700;">오늘</div>
+                    </div>
+                </div>
+                <div id="time-list" class="grid-4" style="overflow-y: auto; padding-bottom: 20px;">
+                    <!-- JS로 생성됨 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: 학번 입력 -->
+        <div id="step-4" class="hidden animate-fade h-full flex flex-col justify-center">
+            <div class="numpad-container">
+                <div style="text-align: center; margin-bottom: 24px; color: var(--gray-400);">
+                    예약을 확정하기 위해 학번을 입력하세요
+                </div>
+                <div id="student-id-display" class="display-box">
+                    <span style="color: #d1d5db; font-size: 1.5rem; letter-spacing: normal;">학번 입력</span>
+                </div>
+                
+                <div class="numpad-grid">
+                    <button class="num-btn" onclick="addNumber('1')">1</button>
+                    <button class="num-btn" onclick="addNumber('2')">2</button>
+                    <button class="num-btn" onclick="addNumber('3')">3</button>
+                    <button class="num-btn" onclick="addNumber('4')">4</button>
+                    <button class="num-btn" onclick="addNumber('5')">5</button>
+                    <button class="num-btn" onclick="addNumber('6')">6</button>
+                    <button class="num-btn" onclick="addNumber('7')">7</button>
+                    <button class="num-btn" onclick="addNumber('8')">8</button>
+                    <button class="num-btn" onclick="addNumber('9')">9</button>
+                    <button class="num-btn" style="color: #ef4444; font-size: 1rem;" onclick="clearNumber()">전체삭제</button>
+                    <button class="num-btn" onclick="addNumber('0')">0</button>
+                    <button class="num-btn" onclick="deleteNumber()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto;"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+                    </button>
+                </div>
+
+                <button id="btn-confirm" class="btn-confirm" disabled onclick="handleComplete()">
+                    예약 확정하기
+                </button>
+            </div>
+        </div>
+
+        <!-- Step 5: 완료 화면 -->
+        <div id="step-5" class="hidden animate-fade h-full flex flex-col items-center justify-center">
+            <div class="success-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 16px;">예약이 완료되었습니다!</h2>
+            <p style="color: var(--gray-400); margin-bottom: 48px; font-size: 1.2rem;">입력하신 학번으로 안내 문자가 발송됩니다.</p>
+
+            <div class="receipt-card">
+                <div class="receipt-row">
+                    <span style="color: var(--gray-400);">장소</span>
+                    <span id="receipt-room" style="font-weight: 700;">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span style="color: var(--gray-400);">시간</span>
+                    <span id="receipt-time" style="font-weight: 700; color: var(--primary);">-</span>
+                </div>
+                <div class="receipt-row">
+                    <span style="color: var(--gray-400);">학번</span>
+                    <span id="receipt-id" style="font-weight: 700;">-</span>
+                </div>
+            </div>
+
+            <p style="color: var(--gray-400);">잠시 후 처음 화면으로 돌아갑니다...</p>
+        </div>
+
+    </main>
+
+    <!-- JS 파일 연결 -->
+    <script src="script.js"></script>
+</body>
+</html>
